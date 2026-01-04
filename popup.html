@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyCap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>StudyCap</h1>
+      <p class="subtitle">Transcrição Inteligente de Vídeos</p>
+    </header>
+
+    <!-- Abas de navegação -->
+    <div class="tabs" id="tabs" style="display: none;">
+      <button class="tab-button active" data-tab="capture">Capturar</button>
+      <button class="tab-button" data-tab="history">Histórico</button>
+    </div>
+
+    <div class="config-section" id="configSection">
+      <div class="input-group">
+        <label for="apiKey">Groq API Key</label>
+        <input 
+          type="password" 
+          id="apiKey" 
+          placeholder="gsk_..." 
+          autocomplete="off"
+        >
+      </div>
+      <button id="saveApiKey" class="btn btn-primary">Salvar Configuração</button>
+    </div>
+
+    <div class="control-section" id="controlSection" style="display: none;">
+      <div class="info-box">
+        <span class="info-icon">ℹ️</span>
+        <p class="info-text">O áudio da aba será silenciado durante a gravação (isso é normal e esperado). O áudio está sendo capturado internamente.</p>
+      </div>
+
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Pronto para gravar</span>
+      </div>
+
+      <div class="button-group">
+        <button id="startCapture" class="btn btn-success">
+          <span class="icon">●</span> Iniciar Gravação
+        </button>
+        <button id="stopCapture" class="btn btn-danger" disabled>
+          <span class="icon">■</span> Parar Gravação
+        </button>
+      </div>
+
+      <div class="timer" id="timer" style="display: none;">
+        <span id="timerDisplay">00:00</span>
+      </div>
+
+      <div class="output-section" id="outputSection" style="display: none;">
+        <h3>Transcrição</h3>
+        <div class="transcript-box" id="transcriptBox"></div>
+        
+        <h3>Material Didático</h3>
+        <div class="material-box" id="materialBox"></div>
+
+        <button id="copyMaterial" class="btn btn-secondary">Copiar Material</button>
+      </div>
+
+      <button id="changeApiKey" class="btn btn-link">Alterar API Key</button>
+    </div>
+
+    <!-- Seção de Histórico -->
+    <div class="history-section" id="historySection" style="display: none;">
+      <div class="history-header">
+        <h2>Histórico de Transcrições</h2>
+        <button id="clearHistory" class="btn btn-danger-outline">Limpar Tudo</button>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <div class="empty-state">
+          <p>📝 Nenhuma transcrição salva ainda</p>
+          <p class="empty-subtitle">Suas transcrições aparecerão aqui</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="loader" id="loader" style="display: none;">
+      <div class="spinner"></div>
+      <p id="loaderText">Processando...</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
